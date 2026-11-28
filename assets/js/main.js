@@ -48,7 +48,7 @@
     // Das Video wird erst sichtbar, wenn es nachweislich läuft und YouTube seine
     // Start-Einblendung (Play/Pause, Pfeile, Titel) ausgeblendet hat. Bei Pause,
     // Puffern o. Ä. wird es sofort wieder ausgeblendet – dann sieht man das Foto.
-    var SHOW_DELAY = 2500;
+    var SHOW_AFTER = 4500;   // ms ununterbrochene Wiedergabe, bevor das Video sichtbar wird
     var players = [];
     bgs.forEach(function (bg, i) {
       var box = document.createElement('div');
@@ -68,9 +68,12 @@
     }
     window.onYouTubeIframeAPIReady = function () {
       players.forEach(function (p) {
-        var timer = null;
+        var playingSince = 0;  // Zeitpunkt, seit dem das Video ununterbrochen läuft
+        var readyAt = 0;
+        var captionsOff = false;
         var looping = false;
-        var player = new YT.Player(p.mount.id, {
+        function hide() { p.box.classList.remove('is-playing'); }
+        new YT.Player(p.mount.id, {
           host: 'https://www.youtube-nocookie.com',
           videoId: VIDEO_ID,
           playerVars: {
@@ -79,45 +82,42 @@
           },
           events: {
             onReady: function (e) {
-              window.IBB_BG_PLAYERS.push(e.target);
-              var f = e.target.getIframe();
+              var player = e.target;
+              window.IBB_BG_PLAYERS.push(player);
+              var f = player.getIframe();
               f.tabIndex = -1;
               f.title = 'Hintergrundvideo IBB Pegau';
-              e.target.mute();
-              e.target.playVideo();
-              // Eigene Endlosschleife: Video kurz vor Ende weich aufs Foto ausblenden,
-              // zurückspulen und erst wieder einblenden, wenn YouTubes Einblendung weg ist
+              player.mute();
+              readyAt = Date.now();
+              // Ein Takt steuert alles: Sichtbarkeit, Endlosschleife, Neustart.
+              // Sichtbar wird das Video erst nach SHOW_AFTER ms echter Wiedergabe –
+              // so lange zeigt YouTube nach dem Start seine Steuerung (Pause, Pfeile).
               setInterval(function () {
-                var d = player.getDuration ? player.getDuration() : 0;
-                var t = player.getCurrentTime ? player.getCurrentTime() : 0;
-                if (!d || looping) return;
-                if (t > d - 1.8) {
-                  looping = true;
-                  clearTimeout(timer);
-                  p.box.classList.remove('is-playing');
-                  setTimeout(function () {
-                    player.seekTo(0.05, true);
-                    player.playVideo();
-                    timer = setTimeout(function () {
+                var state = player.getPlayerState();
+                var t = player.getCurrentTime() || 0;
+                var d = player.getDuration() || 0;
+                var now = Date.now();
+                if (state === YT.PlayerState.PLAYING) {
+                  if (!captionsOff) { noCaptions(player); captionsOff = true; }
+                  if (!playingSince) playingSince = now;
+                  if (looping) return;
+                  if (d && t > d - 1.8) {            // kurz vor Ende: ausblenden, zurückspulen
+                    looping = true;
+                    hide();
+                    setTimeout(function () {
+                      player.seekTo(0.05, true);
+                      playingSince = Date.now();      // nach dem Zurückspulen wieder SHOW_AFTER abwarten
                       looping = false;
-                      if (player.getPlayerState() === YT.PlayerState.PLAYING) p.box.classList.add('is-playing');
-                    }, SHOW_DELAY);
-                  }, 1300);
+                    }, 1300);
+                    return;
+                  }
+                  if (now - playingSince >= SHOW_AFTER) p.box.classList.add('is-playing');
+                } else {
+                  playingSince = 0;
+                  hide();                             // Pause, Puffern, Ende: sofort Foto zeigen
+                  if (state !== YT.PlayerState.BUFFERING && now - readyAt > 1500) player.playVideo();
                 }
-              }, 200);
-            },
-            onStateChange: function (e) {
-              if (looping) return; // während der Schleife steuert der Loop-Timer
-              clearTimeout(timer);
-              if (e.data === YT.PlayerState.PLAYING) {
-                noCaptions(e.target);
-                timer = setTimeout(function () { p.box.classList.add('is-playing'); }, SHOW_DELAY);
-              } else if (e.data !== YT.PlayerState.BUFFERING || !p.box.classList.contains('is-playing')) {
-                p.box.classList.remove('is-playing');
-                if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED || e.data === YT.PlayerState.CUED) {
-                  e.target.playVideo();
-                }
-              }
+              }, 150);
             }
           }
         });
