@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kostenvoranschlag anfragen | IBB Pegau</title>
+<meta name="description" content="In unter einer Minute zum kostenlosen Kostenvoranschlag für Ihre Stahlhalle. IBB Pegau meldet sich persönlich bei Ihnen.">
+<link rel="preload" href="assets/fonts/league-spartan-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="funnel-page">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="funnel-page__bg"><img src="assets/img/halle-innen-weit.jpg" alt=""></div>
+
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Hauptnavigation">
+    <a class="nav__logo" href="index.html" aria-label="IBB Pegau – Startseite"><img src="assets/img/logo-ibb.png" alt="IBB Stahl- und Industriebau" width="133" height="46"></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Startseite</a></li>
+      <li><a href="landwirtschaft.html">Landwirtschaftshallen</a></li>
+      <li><a href="gewerbehallen.html">Gewerbehallen</a></li>
+      <li><a href="index.html#referenzen">Referenzen</a></li>
+      <li><a href="index.html#ueber-uns">Über uns</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <a class="pill pill--sm pill--right nav__cta" href="tel:+4934296730">034296 730</a>
+    <button class="nav__toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="main" class="funnel-wrap">
+  <div class="funnel-head">
+    <div class="stack stack--offset">
+      <p class="stack__band stack__band--top">Kostenloser Kostenvoranschlag</p>
+      <h1 class="stack__box stack__box--sm">Ihre neue Halle.</h1>
+    </div>
+    <p>Stellen Sie unverbindlich zusammen, worum es geht – in unter einer Minute. Wir melden uns persönlich bei Ihnen.</p>
+  </div>
+
+  <form class="funnel" id="funnel" novalidate>
+    <div class="funnel__progress" aria-hidden="true"><div class="funnel__bar" id="bar"></div></div>
+    <div class="funnel__top">
+      <button type="button" class="funnel__back" id="back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Zurück</button>
+      <span id="stepinfo" aria-live="polite">Schritt 1 von 4</span>
+    </div>
+
+    <div class="funnel__body">
+      <!-- Schritt 1 -->
+      <fieldset class="fstep is-active" data-step="1" style="border:0;margin:0;padding:0">
+        <legend><h2>Welche Halle planen Sie?</h2></legend>
+        <p class="fstep__hint">Wählen Sie einfach aus – es geht direkt weiter.</p>
+        <div class="options">
+          <div class="opt"><input type="radio" name="hallentyp" id="t1" value="Landwirtschaftliche Halle"><label for="t1">
+            <span class="opt__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="3"/><circle cx="18" cy="18" r="2"/><path d="M4 14V8h7l2 6M13 14h5l2 2M8 8V5h3"/></svg></span>
+            <span><b>Landwirtschaft</b><small>Maschinen-, Lager- oder Bergehalle</small></span></label></div>
+          <div class="opt"><input type="radio" name="hallentyp" id="t2" value="Gewerbehalle"><label for="t2">
+            <span class="opt__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2"/></svg></span>
+            <span><b>Gewerbe</b><small>Lager, Produktion, Werkstatt</small></span></label></div>
+          <div class="opt"><input type="radio" name="hallentyp" id="t3" value="Industrie- / Logistikhalle"><label for="t3">
+            <span class="opt__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l8-5 8 5v11"/><path d="M4 9l16 0M8 9l4 11M16 9l-4 11"/></svg></span>
+            <span><b>Industrie &amp; Logistik</b><small>Große Spannweiten, große Flächen</small></span></label></div>
+          <div class="opt"><input type="radio" name="hallentyp" id="t4" value="Stahlbau / Sonstiges"><label for="t4">
+            <span class="opt__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M20 20V4M4 8h16M4 14h16M4 8l16 6M20 8L4 14"/></svg></span>
+            <span><b>Stahlbau / Sonstiges</b><small>Unterstand, Anbau, Konstruktion</small></span></label></div>
+        </div>
+      </fieldset>
+
+      <!-- Schritt 2 -->
+      <fieldset class="fstep" data-step="2" style="border:0;margin:0;padding:0">
+        <legend><h2>Wie groß soll die Halle werden?</h2></legend>
+        <p class="fstep__hint">Eine grobe Schätzung reicht völlig.</p>
+        <div class="options options--3">
+          <div class="opt opt--plain"><input type="radio" name="groesse" id="g1" value="bis 300 m²"><label for="g1"><span><b>bis 300 m²</b></span></label></div>
+          <div class="opt opt--plain"><input type="radio" name="groesse" id="g2" value="300–800 m²"><label for="g2"><span><b>300–800 m²</b></span></label></div>
+          <div class="opt opt--plain"><input type="radio" name="groesse" id="g3" value="800–2.000 m²"><label for="g3"><span><b>800–2.000 m²</b></span></label></div>
+          <div class="opt opt--plain"><input type="radio" name="groesse" id="g4" value="über 2.000 m²"><label for="g4"><span><b>über 2.000 m²</b></span></label></div>
+          <div class="opt opt--plain opt--wide"><input type="radio" name="groesse" id="g5" value="Weiß ich noch nicht"><label for="g5"><span><b>Weiß ich noch nicht</b><small>Wir beraten Sie gerne</small></span></label></div>
+        </div>
+      </fieldset>
+
+      <!-- Schritt 3 -->
+      <fieldset class="fstep" data-step="3" style="border:0;margin:0;padding:0">
+        <legend><h2>Wann soll es losgehen?</h2></legend>
+        <p class="fstep__hint">So können wir Ihr Projekt besser einplanen.</p>
+        <div class="options">
+          <div class="opt"><input type="radio" name="zeitpunkt" id="z1" value="So schnell wie möglich"><label for="z1">
+            <span class="opt__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+            <span><b>Sofort</b><small>So schnell wie möglich</small></span></label></div>
+          <div class="opt"><input type="radio" name="zeitpunkt" id="z2" value="In 3–6 Monaten"><label for="z2">
+            <span class="opt__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <span><b>In 3–6 Monaten</b><small>Planung soll bald starten</small></span></label></div>
+          <div class="opt"><input type="radio" name="zeitpunkt" id="z3" value="In 6–12 Monaten"><label for="z3">
+            <span class="opt__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <span><b>In 6–12 Monaten</b><small>Langfristig geplant</small></span></label></div>
+          <div class="opt"><input type="radio" name="zeitpunkt" id="z4" value="Erstmal Infos"><label for="z4">
+            <span class="opt__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>
+            <span><b>Erstmal Infos</b><small>Ich möchte mich informieren</small></span></label></div>
+        </div>
+      </fieldset>
+
+      <!-- Schritt 4 -->
+      <fieldset class="fstep" data-step="4" style="border:0;margin:0;padding:0">
+        <legend><h2>Fast geschafft!</h2></legend>
+        <p class="fstep__hint">Wohin dürfen wir Ihren Kostenvoranschlag schicken?</p>
+        <div class="summary-chips" id="chips"></div>
+        <div class="fields">
+          <div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="field field--full"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required><span class="field__err" id="err-name"></span></div>
+          <div class="field"><label for="email">E-Mail *</label><input id="email" name="email" type="email" autocomplete="email" required><span class="field__err" id="err-email"></span></div>
+          <div class="field"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" placeholder="Für eine schnelle Rückmeldung"></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="consent" name="datenschutz" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und akzeptiere sie. *</span></label>
+        <span class="field__err" id="err-consent"></span>
+        <div class="funnel__submit">
+          <button type="submit" class="pill pill--blue pill--caps pill--right" id="submit">Anfrage senden</button>
+        </div>
+        <p class="funnel__fine">Mit dem Absenden stimmen Sie zu, dass wir Sie zu Ihrer Anfrage kontaktieren. Ihre Daten werden nicht an Dritte weitergegeben.</p>
+      </fieldset>
+
+      <!-- Danke -->
+      <div class="fstep funnel__done" data-step="done" tabindex="-1">
+        <div class="done-icon"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Anfrage ist raus!</h2>
+        <p>Vielen Dank – wir schauen uns Ihr Projekt an und melden uns schnellstmöglich persönlich bei Ihnen. Bis zum fertigen Hallenkonzept fallen für Sie keine Kosten an.</p>
+        <p style="margin-top:22px"><a class="pill pill--blue pill--right pill--sm" href="index.html">Zur Startseite</a></p>
+      </div>
+    </div>
+  </form>
+
+  <div class="funnel-trust">
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100 % unverbindlich</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>800+ realisierte Projekte</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fester Ansprechpartner</span>
+  </div>
+
+  <div class="funnel-faq section--dark" style="background:none">
+    <h3>Gut zu wissen</h3>
+    <div class="acc">
+      <details><summary>Was kostet eine Halle?</summary><p>Das hängt von Größe, Bauweise und Ausstattung ab. Als Orientierung: Eine Stahlhalle als Kalthalle bauen wir ab 250 € pro m² (Preisbeispiel: 600 m², Schneelastzone 2 / Windlastzone 2, 2 Tore + 2 Türen, inkl. Bauantrag + Statik, Montage ohne Fundamente).</p></details>
+      <details><summary>Bin ich an etwas gebunden?</summary><p>Nein. Ihre Anfrage ist unverbindlich. Bis zum fertigen Hallenkonzept fallen für Sie keine Kosten an.</p></details>
+      <details><summary>Wie geht es nach der Anfrage weiter?</summary><p>Wir melden uns persönlich bei Ihnen und vereinbaren einen Termin zur Bedarfsanalyse vor Ort. Danach erhalten Sie Ihr individuelles Hallenkonzept.</p></details>
+    </div>
+  </div>
+
+  <p class="funnel-phone">Lieber direkt telefonieren? <a href="tel:+4934296730">034296 730</a> · Grischa Lier, Niederlassungsleiter IBB Pegau</p>
+  <p class="funnel-phone" style="font-size:14px;margin-top:10px"><a href="impressum.html" style="font-weight:400">Impressum</a> · <a href="datenschutz.html" style="font-weight:400">Datenschutz</a></p>
+</main>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/anfrage.js"></script>
+</body>
+</html>
