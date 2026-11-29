@@ -49,7 +49,7 @@
   var saveData = navigator.connection && navigator.connection.saveData;
   if (!reduce && !saveData) {
     var small = window.matchMedia('(max-width: 900px)').matches;
-    document.querySelectorAll('.hero__bg, .funnel-page__bg').forEach(function (bg) {
+    document.querySelectorAll('.hero:not(.hero--sub) .hero__bg, .funnel-page__bg').forEach(function (bg) {  // Unterseiten (hero--sub) zeigen ein festes Bild
       var box = document.createElement('div');
       box.className = 'bg-video is-playing';
       box.setAttribute('aria-hidden', 'true');
